@@ -1,110 +1,123 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  />
-  <title>Voyages 3D · Euro-Route Maths</title>
-  <link rel="icon" href="data:," /><link
-    rel="stylesheet"
-    href="demo.css?v=0.3.1"
-  />
-  <canvas aria-label="Route d’Alsace en 3D"></canvas>
-  <header>
-    <div class="gps panel">
-      <svg viewBox="0 0 56 56" width="56" aria-hidden="true">
-        <rect width="56" height="56" rx="14" fill="#ffffff15" />
-        <path
-          id="route"
-          stroke="#ffd076"
-          stroke-width="5"
-          stroke-linecap="round"
-          fill="none"
-        />
-        <path
-          d="M28 27L39 49L28 44L17 49Z"
-          fill="white"
-          stroke="#183444"
-          stroke-width="2"
-        />
-      </svg>
-      <div>
-        <small id="cities"></small><b id="km"></b><span id="region"></span>
-      </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Euro-Route Maths (CE1)</title>
+  <meta name="claude:search" content="Jeu éducatif de mathématiques pour le CE1, avec un Mode Histoire et un Mode Libre sur trois cartes : Strasbourg et l'Alsace jusqu'à Kehl, de l'autre côté du Rhin (à pied puis à vélo), la France (27 villes, le Luxembourg et Kehl, sur les vraies autoroutes) et l'Europe (39 villes et leurs frontières). On répond à de petits calculs en changeant de voie, en remplissant un réservoir ou un panier, en payant avec des euros ou en trouvant une case sur un quadrillage. Panneaux routiers, garage de seize véhicules à débloquer, badges des villes et des pays, et une carte postale souvenir de chaque monument à collectionner dans un album.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="v-a369739/css/style.css">
+  <link rel="stylesheet" href="v-a369739/css/travel.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="btn-home" type="button" aria-label="Retour à la carte">
+      <span class="shield-a">A1</span><span class="brand-name">Euro-Route Maths</span>
+    </button>
+    <button type="button" id="btn-welcome" class="home-btn" aria-label="Accueil : changer de mode ou de carte">
+      <span aria-hidden="true">🏠</span><span class="home-lbl"><b>Accueil</b><small>Changer de carte</small></span>
+    </button>
+    <div class="stars" aria-live="polite"><span aria-hidden="true">★</span> <b id="star-count">0</b></div>
+    <div class="top-actions">
+      <button type="button" id="btn-garage" class="garage-btn" aria-label="Garage, changer de voiture">
+        <span class="gb-veh"><span class="gb-car" id="gb-car"></span><span class="gb-brand" id="gb-brand"></span></span>
+        <span class="gb-label"><b>🚗 Garage</b><small>Changer de voiture</small></span>
+      </button>
+      <button type="button" id="btn-mute" class="top-btn" aria-label="Couper le son">🔊</button>
+      <button id="travel-full" type="button" aria-label="Plein écran" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+      <button type="button" id="btn-mentor" class="mentor-btn" aria-label="Mode Mentor (adulte)">⚙<span class="mentor-lbl"> Adulte</span></button>
     </div>
-    <nav>
-      <button id="choose" aria-label="Choisir un trajet">Trajets</button>
-      <button id="restart" title="Recommencer" aria-label="Recommencer">
-        ↺</button
-      ><button id="pause" aria-label="Pause">❚❚</button>
-    </nav>
   </header>
-  <footer>
-    <div class="panel fuel">
-      <svg
-        width="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        aria-label="Carburant"
-      >
-        <path
-          d="M2 21H16M4 21V4H14V21M4 11H14M14 13Q18 12 18 17C18 21 22 21 22 17V8L18 4"
-        /></svg
-      ><meter min="0" max="100" value="100" aria-label="Réservoir"></meter>
+
+  <!-- Mode Histoire : barre d'objectif (prochain déblocage) -->
+  <div class="story-goal" id="story-goal" hidden aria-live="polite"></div>
+
+  <main id="app">
+    <!-- Écran d'accueil : Mode Histoire ou Mode Libre (3 cartes) -->
+    <section class="screen" id="screen-welcome" hidden>
+      <div class="welcome" id="welcome"></div>
+    </section>
+
+    <!-- Carte interactive (Alsace, France ou Europe) -->
+    <section class="screen" id="screen-home" hidden>
+      <p class="map-title" id="map-title"></p>
+      <p class="consigne" id="map-consigne"></p>
+      <p class="explored" id="explored" aria-live="polite"></p>
+      <div class="map-wrap" id="map"></div>
+      <div class="map-panel" id="map-panel"></div>
+    </section>
+
+    <!-- Mini-jeu en cours -->
+    <section class="screen center" id="screen-drive" hidden>
+      <canvas id="travel-canvas" aria-hidden="true"></canvas>
+      <div class="travel-gps glass">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 1 30 30 16 23 2 30Z"/></svg>
+        <strong id="travel-title"></strong>
+        <span id="travel-km"></span>
+        <progress id="travel-progress" aria-label="Progression du trajet" max="1" value="0"></progress>
+      </div>
+      <div class="travel-fuel glass">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21H15M4 21V4Q4 2 6 2H11Q13 2 13 4V21M4 10H13M13 13H15Q17 13 17 15V17A2 2 0 0 0 21 17V8L17 4M18 5V9H21"/></svg>
+        <progress id="travel-tank" aria-label="Carburant" max="100" value="100"></progress>
+        <span id="travel-percent"></span>
+      </div>
+      <button class="glass" id="travel-skip" type="button">Passer la conduite
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L15 12 5 19Z M19 5V19"/></svg>
+      </button>
+    </section>
+    <section class="screen" id="screen-game" hidden>
+      <div class="leg-header" id="leg-header"></div>
+      <div class="step-bar" id="step-bar"></div>
+      <div class="ask-row">
+        <p class="consigne" id="consigne"></p>
+        <button type="button" class="listen-btn" id="btn-listen" aria-label="Écouter la question à voix haute">🔊 Écouter</button>
+      </div>
+      <div class="play" id="play"></div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+      <div class="hint" id="hint" hidden></div>
+      <div class="cockpit-slot" id="cockpit-slot"></div>
+    </section>
+
+  </main>
+
+  <!-- Panneau d'arrivée (par-dessus la carte) -->
+  <div class="modal" id="arrival" hidden role="dialog" aria-modal="true" aria-labelledby="arrival-title">
+    <div class="modal-box arrival-box" id="arrival-body"></div>
+  </div>
+
+  <!-- Album des cartes postales des lieux déjà explorés -->
+  <div class="modal" id="album" hidden role="dialog" aria-modal="true" aria-labelledby="album-title">
+    <div class="modal-box album-box" id="album-body"></div>
+  </div>
+
+  <!-- Garage (accessible depuis la carte comme pendant un trajet) -->
+  <div class="modal" id="garage" hidden role="dialog" aria-modal="true" aria-labelledby="garage-title">
+    <div class="modal-box garage-box">
+      <h2 id="garage-title">🚗 Mon garage</h2>
+      <p class="garage-tip">Clique sur un véhicule débloqué pour le conduire.</p>
+      <div id="garage-body"></div>
+      <button type="button" class="big-btn" id="garage-close">✓ C’est parti !</button>
     </div>
-    <button id="skip">Passer la conduite ⏭</button>
-  </footer>
-  <div id="track"></div>
-  <dialog id="picker" aria-labelledby="pickerTitle">
-    <small>EURO-ROUTE MATHS</small>
-    <h2 id="pickerTitle">Choisis ton voyage</h2>
-    <label
-      >Carte<select id="map">
-        <option value="europe">Europe</option>
-        <option value="france">France</option>
-        <option value="alsace" disabled>
-          Alsace · à pied et à vélo, à venir
-        </option>
-      </select></label
-    >
-    <div class="pair">
-      <label>Départ<select id="from"></select></label
-      ><button aria-label="Inverser le trajet" id="flip">⇄</button
-      ><label>Arrivée<select id="to"></select></label>
+  </div>
+
+  <!-- Mode Mentor (adulte) -->
+  <div class="modal" id="mentor" hidden role="dialog" aria-modal="true" aria-labelledby="mentor-title">
+    <div class="modal-box">
+      <h2 id="mentor-title">Mode Mentor</h2>
+      <div id="mentor-body"></div>
+      <button type="button" class="link-btn" id="mentor-close">Fermer</button>
     </div>
-    <p id="info"></p>
-    <div id="examples"></div>
-    <button id="go">Partir</button> <button id="cancel">Retour</button>
-  </dialog>
-  <dialog id="confirm-trip" aria-labelledby="confirm-title">
-    <h2 id="confirm-title">Quitter le voyage en cours ?</h2>
-    <p id="new-trip"></p>
-    <button id="stay">Retour</button>
-    <button id="leave">Changer de trajet</button>
-  </dialog>
-  <div id="shade" hidden></div>
-  <dialog id="quiz" aria-labelledby="step">
-    <small id="step"></small>
-    <div class="sum">
-      <span id="question"></span> <output id="answer">?</output>
-    </div>
-    <div id="message" aria-live="polite"></div>
-    <div id="keys"></div>
-    <button class="change">Changer de trajet</button>
-  </dialog>
-  <dialog id="finish">
-    <div class="flag">🇨🇭</div>
-    <h1>Bienvenue à Zurich !</h1>
-    <p>Bravo, tu as terminé le voyage !</p>
-    <button id="again">Refaire le voyage</button
-    ><button class="change">Changer de trajet</button>
-  </dialog>
-  <dialog id="error">
-    La démo nécessite WebGL 2. Vérifie l’accélération graphique de ton
-    navigateur.
-  </dialog>
-  <script src="travel.js?v=0.3.1"></script>
-  <script src="demo.js?v=0.3.1"></script>
+  </div>
+
+  <script src="v-a369739/js/europeData.js"></script>
+  <script src="v-a369739/js/mathGenerator.js"></script>
+  <script src="v-a369739/js/soundEngine.js"></script>
+  <script src="v-a369739/js/progression.js"></script>
+  <script src="v-a369739/js/arith.js"></script>
+  <script src="v-a369739/js/problems.js"></script>
+  <script src="v-a369739/travel-world/public/travel.js"></script>
+  <script src="v-a369739/js/travel-ui.js"></script>
+  <script src="v-a369739/js/travel.js"></script>
+  <script src="v-a369739/js/app.js"></script>
+</body>
 </html>

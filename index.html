@@ -6,8 +6,8 @@
   <title>Euro-Route Maths (CE1)</title>
   <meta name="claude:search" content="Jeu éducatif de mathématiques pour le CE1, avec un Mode Histoire et un Mode Libre sur trois cartes : Strasbourg et l'Alsace jusqu'à Kehl, de l'autre côté du Rhin (à pied puis à vélo), la France (27 villes, le Luxembourg et Kehl, sur les vraies autoroutes) et l'Europe (39 villes et leurs frontières). On répond à de petits calculs en changeant de voie, en remplissant un réservoir ou un panier, en payant avec des euros ou en trouvant une case sur un quadrillage. Panneaux routiers, garage de seize véhicules à débloquer, badges des villes et des pays, et une carte postale souvenir de chaque monument à collectionner dans un album.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="v-a887086/css/style.css">
-  <link rel="stylesheet" href="v-a887086/css/travel.css">
+  <link rel="stylesheet" href="v-cda9114/css/style.css">
+  <link rel="stylesheet" href="v-cda9114/css/travel.css">
 </head>
 <body>
   <header class="topbar">
@@ -58,6 +58,7 @@
       </div>
       <div class="travel-fuel glass">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21H15M4 21V4Q4 2 6 2H11Q13 2 13 4V21M4 10H13M13 13H15Q17 13 17 15V17A2 2 0 0 0 21 17V8L17 4M18 5V9H21"/></svg>
+        <span id="fuel-warning" role="status" hidden>Carburant faible</span>
         <progress id="travel-tank" aria-label="Carburant" max="100" value="100"></progress>
         <span id="travel-percent"></span>
       </div>
@@ -109,15 +110,16 @@
     </div>
   </div>
 
-  <script src="v-a887086/js/europeData.js"></script>
-  <script src="v-a887086/js/mathGenerator.js"></script>
-  <script src="v-a887086/js/soundEngine.js"></script>
-  <script src="v-a887086/js/progression.js"></script>
-  <script src="v-a887086/js/arith.js"></script>
-  <script src="v-a887086/js/problems.js"></script>
-  <script src="v-a887086/travel-world/public/travel.js"></script>
-  <script src="v-a887086/js/travel-ui.js"></script>
-  <script src="v-a887086/js/travel.js"></script>
-  <script src="v-a887086/js/app.js"></script>
+  <script src="v-cda9114/js/europeData.js"></script>
+  <script src="v-cda9114/js/mathGenerator.js"></script>
+  <script src="v-cda9114/js/soundEngine.js"></script>
+  <script src="v-cda9114/js/progression.js"></script>
+  <script src="v-cda9114/js/arith.js"></script>
+  <script src="v-cda9114/js/problems.js"></script>
+  <script src="v-cda9114/travel-world/public/travel.js"></script>
+  <script src="v-cda9114/js/fuel.js"></script>
+  <script src="v-cda9114/js/travel-ui.js"></script>
+  <script src="v-cda9114/js/travel.js"></script>
+  <script src="v-cda9114/js/app.js"></script>
 </body>
 </html>

@@ -6,8 +6,9 @@
   <title>Euro-Route Maths (CE1)</title>
   <meta name="claude:search" content="Jeu éducatif de mathématiques pour le CE1, avec un Mode Histoire et un Mode Libre sur trois cartes : Strasbourg et l'Alsace jusqu'à Kehl, de l'autre côté du Rhin (à pied puis à vélo), la France (27 villes, le Luxembourg et Kehl, sur les vraies autoroutes) et l'Europe (39 villes et leurs frontières). On répond à de petits calculs en changeant de voie, en remplissant un réservoir ou un panier, en payant avec des euros ou en trouvant une case sur un quadrillage. Panneaux routiers, garage de seize véhicules à débloquer, badges des villes et des pays, et une carte postale souvenir de chaque monument à collectionner dans un album.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="v-14a38e0/css/style.css">
-  <link rel="stylesheet" href="v-14a38e0/css/travel.css">
+  <link rel="stylesheet" href="v-65ef83b/css/style.css">
+  <link rel="stylesheet" href="v-65ef83b/css/travel.css">
+  <link rel="stylesheet" href="v-65ef83b/css/menus.css">
 </head>
 <body>
   <header class="topbar">
@@ -23,6 +24,8 @@
         <span class="gb-veh"><span class="gb-car" id="gb-car"></span><span class="gb-brand" id="gb-brand"></span></span>
         <span class="gb-label"><b>🚗 Garage</b><small>Changer de voiture</small></span>
       </button>
+      <button type="button" class="nav-action" id="menu-album">Album</button>
+      <button type="button" class="nav-action" id="menu-settings">Paramètres</button>
       <button type="button" id="btn-mute" class="top-btn" aria-label="Couper le son">🔊</button>
       <button id="travel-full" type="button" aria-label="Plein écran" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
       <button type="button" id="btn-mentor" class="mentor-btn" aria-label="Mode Mentor (adulte)">⚙<span class="mentor-lbl"> Adulte</span></button>
@@ -94,10 +97,10 @@
   <!-- Garage (accessible depuis la carte comme pendant un trajet) -->
   <div class="modal" id="garage" hidden role="dialog" aria-modal="true" aria-labelledby="garage-title">
     <div class="modal-box garage-box">
-      <h2 id="garage-title">🚗 Mon garage</h2>
-      <p class="garage-tip">Clique sur un véhicule débloqué pour le conduire.</p>
+      <h2 id="garage-title">Mon garage</h2>
+      <p class="garage-tip">Choisis un véhicule pour le voir en grand.</p>
       <div id="garage-body"></div>
-      <button type="button" class="big-btn" id="garage-close">✓ C’est parti !</button>
+      <button type="button" class="big-btn" id="garage-close">Retour</button>
     </div>
   </div>
 
@@ -110,16 +113,17 @@
     </div>
   </div>
 
-  <script src="v-14a38e0/js/europeData.js"></script>
-  <script src="v-14a38e0/js/mathGenerator.js"></script>
-  <script src="v-14a38e0/js/soundEngine.js"></script>
-  <script src="v-14a38e0/js/progression.js"></script>
-  <script src="v-14a38e0/js/arith.js"></script>
-  <script src="v-14a38e0/js/problems.js"></script>
-  <script src="v-14a38e0/travel-world/public/travel.js"></script>
-  <script src="v-14a38e0/js/fuel.js"></script>
-  <script src="v-14a38e0/js/travel-ui.js"></script>
-  <script src="v-14a38e0/js/travel.js"></script>
-  <script src="v-14a38e0/js/app.js"></script>
+  <script src="v-65ef83b/js/europeData.js"></script>
+  <script src="v-65ef83b/js/mathGenerator.js"></script>
+  <script src="v-65ef83b/js/soundEngine.js"></script>
+  <script src="v-65ef83b/js/progression.js"></script>
+  <script src="v-65ef83b/js/arith.js"></script>
+  <script src="v-65ef83b/js/problems.js"></script>
+  <script src="v-65ef83b/travel-world/public/travel.js"></script>
+  <script src="v-65ef83b/js/fuel.js"></script>
+  <script src="v-65ef83b/js/travel-ui.js"></script>
+  <script src="v-65ef83b/js/travel.js"></script>
+  <script src="v-65ef83b/js/menus.js"></script>
+  <script src="v-65ef83b/js/app.js"></script>
 </body>
 </html>

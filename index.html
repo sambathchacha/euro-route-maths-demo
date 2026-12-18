@@ -6,11 +6,11 @@
   <title>Euro-Route Maths (CE1)</title>
   <meta name="claude:search" content="Jeu éducatif de mathématiques pour le CE1, avec un Mode Histoire et un Mode Libre sur trois cartes : Strasbourg et l'Alsace jusqu'à Kehl, de l'autre côté du Rhin (à pied puis à vélo), la France (27 villes, le Luxembourg et Kehl, sur les vraies autoroutes) et l'Europe (39 villes et leurs frontières). On répond à de petits calculs en changeant de voie, en remplissant un réservoir ou un panier, en payant avec des euros ou en trouvant une case sur un quadrillage. Panneaux routiers, garage de seize véhicules à débloquer, badges des villes et des pays, et une carte postale souvenir de chaque monument à collectionner dans un album.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="v-ead3b86/css/style.css">
-  <link rel="stylesheet" href="v-ead3b86/css/travel.css">
-  <link rel="stylesheet" href="v-ead3b86/css/menus.css">
-  <link rel="stylesheet" href="v-ead3b86/css/atlas.css">
-  <link rel="stylesheet" href="v-ead3b86/css/journal.css">
+  <link rel="stylesheet" href="v-2b55d56/css/style.css">
+  <link rel="stylesheet" href="v-2b55d56/css/travel.css">
+  <link rel="stylesheet" href="v-2b55d56/css/menus.css">
+  <link rel="stylesheet" href="v-2b55d56/css/atlas.css">
+  <link rel="stylesheet" href="v-2b55d56/css/journal.css">
 </head>
 <body>
   <header class="topbar">
@@ -72,6 +72,12 @@
         <progress id="travel-tank" aria-label="Carburant" max="100" value="100"></progress>
         <span id="travel-percent"></span>
       </div>
+      <div class="travel-graphics" id="travel-graphics">
+        <button class="glass" id="travel-graphics-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="travel-graphics-menu">Graphismes <span id="travel-graphics-active"></span></button>
+        <div class="glass" id="travel-graphics-menu" role="radiogroup" aria-label="Qualité graphique" hidden>
+          <button type="button" role="radio" data-graphics="auto">Auto</button><button type="button" role="radio" data-graphics="low">Low</button><button type="button" role="radio" data-graphics="high">High</button><button type="button" role="radio" data-graphics="ultra">Ultra</button>
+        </div>
+      </div>
       <div class="balade-bar" id="balade-bar" hidden>
         <div class="balade-pace glass" role="group" aria-label="Vitesse">
           <button type="button" data-pace="1" aria-pressed="true">×1</button><button type="button" data-pace="2" aria-pressed="false">×2</button><button type="button" data-pace="5" aria-pressed="false">×5</button><button type="button" data-pace="10" aria-pressed="false">×10</button>
@@ -119,7 +125,7 @@
       <h2 id="garage-title">Mon garage</h2>
       <p class="garage-tip">Choisis un véhicule pour le voir en grand.</p>
       <div id="garage-body"></div>
-      <a style="color:#d8eaff" href="v-ead3b86/travel-world/public/models/CREDITS.txt" target="_blank" rel="noopener">Crédits des modèles 3D</a>
+      <a style="color:#d8eaff" href="v-2b55d56/travel-world/public/models/CREDITS.txt" target="_blank" rel="noopener">Crédits des modèles 3D</a>
       <button type="button" class="big-btn" id="garage-close">Retour</button>
     </div>
   </div>
@@ -133,20 +139,20 @@
     </div>
   </div>
 
-  <script src="v-ead3b86/js/europeData.js"></script>
-  <script src="v-ead3b86/js/mathGenerator.js"></script>
-  <script src="v-ead3b86/js/soundEngine.js"></script>
-  <script src="v-ead3b86/js/progression.js"></script>
-  <script src="v-ead3b86/js/arith.js"></script>
-  <script src="v-ead3b86/js/formats.js"></script>
-  <script src="v-ead3b86/js/problems.js"></script>
-  <script src="v-ead3b86/travel-world/public/travel.js"></script>
-  <script src="v-ead3b86/js/fuel.js"></script>
-  <script src="v-ead3b86/js/travel-ui.js"></script>
-  <script src="v-ead3b86/js/travel.js"></script>
-  <script src="v-ead3b86/js/menus.js"></script>
-  <script src="v-ead3b86/js/atlas.js"></script>
-  <script src="v-ead3b86/js/postcards.js"></script>
-  <script src="v-ead3b86/js/app.js"></script>
+  <script src="v-2b55d56/js/europeData.js"></script>
+  <script src="v-2b55d56/js/mathGenerator.js"></script>
+  <script src="v-2b55d56/js/soundEngine.js"></script>
+  <script src="v-2b55d56/js/progression.js"></script>
+  <script src="v-2b55d56/js/arith.js"></script>
+  <script src="v-2b55d56/js/formats.js"></script>
+  <script src="v-2b55d56/js/problems.js"></script>
+  <script src="v-2b55d56/travel-world/public/travel.js"></script>
+  <script src="v-2b55d56/js/fuel.js"></script>
+  <script src="v-2b55d56/js/travel-ui.js"></script>
+  <script src="v-2b55d56/js/travel.js"></script>
+  <script src="v-2b55d56/js/menus.js"></script>
+  <script src="v-2b55d56/js/atlas.js"></script>
+  <script src="v-2b55d56/js/postcards.js"></script>
+  <script src="v-2b55d56/js/app.js"></script>
 </body>
 </html>
